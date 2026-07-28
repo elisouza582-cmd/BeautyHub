@@ -11,7 +11,7 @@ export const leadFormSchema = z.object({
   email: z.string().email('Informe um e-mail válido.').optional().or(z.literal('')),
   city: z.string().optional(),
   state: z.string().optional(),
-  segmentId: z.string().min(1, 'Selecione um segmento.'),
+  segmentId: z.string().optional(),
   origin: z.string().optional(),
   temperature: z.enum(['frio', 'morno', 'quente']),
   priority: z.enum(['baixa', 'media', 'alta', 'urgente']),
