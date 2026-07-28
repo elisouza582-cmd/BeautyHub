@@ -39,7 +39,7 @@ export class CompanyRepository implements Repository<Company, CompanyFilters> {
     const { data: profile, error: profileError } = await supabase.from('profiles').select('organization_id').eq('id', user.id).is('deleted_at', null).single();
     if (profileError) throw profileError;
     const now = new Date().toISOString();
-    const { data, error } = await supabase.from('companies').insert({ organization_id: profile.organization_id, company_name: input.name, contact_name: input.contactName, phone: input.whatsapp, email: input.email, instagram: input.instagram, city: input.city, state: input.state, segment_id: input.segmentId, source: input.origin, temperature: input.temperature, priority: input.priority, status: createLeadDefaults.status, notes: input.notes, owner_id: user.id, created_at: now, updated_at: now }).select('*, segment:segments(*)').single();
+    const { data, error } = await supabase.from('companies').insert({ organization_id: profile.organization_id, company_name: input.name, contact_name: input.contactName, phone: input.whatsapp, email: input.email, instagram: input.instagram, city: input.city, state: input.state, segment_id: input.segmentId || null, source: input.origin, temperature: input.temperature, priority: input.priority, status: createLeadDefaults.status, notes: input.notes, owner_id: user.id, created_at: now, updated_at: now }).select('*, segment:segments(*)').single();
     if (error) throw error;
     const company = mapCompany(data);
     const { error: timelineError } = await supabase.from('timeline_entries').insert({ organization_id: profile.organization_id, company_id: company.id, user_id: user.id, type: 'lead_created', description: 'Lead cadastrado.', happened_at: now });
