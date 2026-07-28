@@ -1,0 +1,2 @@
+import type { Company } from '../types/crm.types';
+export function CompanyList({ companies }: { companies: Company[] }) { return <div className="overflow-hidden rounded-3xl border bg-white"><table className="w-full text-left text-sm"><thead className="bg-zinc-50 text-zinc-500"><tr><th className="p-4">Empresa</th><th>Cidade</th><th>Status</th><th>WhatsApp</th></tr></thead><tbody>{companies.map((c) => <tr key={c.id} className="border-t"><td className="p-4 font-medium">{c.name}</td><td>{c.city}</td><td>{c.status}</td><td>{c.whatsapp}</td></tr>)}</tbody></table></div>; }
